@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Sky from "./components/Sky";
 import Nav from "./components/Nav";
 import { Arrow, Brand, sections } from "./components/Brand";
 import ContactForm from "./components/ContactForm";
@@ -78,7 +79,6 @@ export default function Home() {
         <section id="home" className="hero">
           <div className="wrap hero-inner">
             <div className="hero-copy">
-              <a className="availability" href="#contact">Available for new projects</a>
               <h1>Software built<br />with <span>clarity.</span></h1>
               <p>
                 We design and build web apps, mobile apps, and internal tools for growing businesses.
@@ -88,9 +88,7 @@ export default function Home() {
                 <a href="#services" className="button light">Explore services <Arrow /></a>
               </div>
             </div>
-            <div className="sky">
-              <Image src="/clarity-sky.webp" alt="" width={1774} height={887} unoptimized preload />
-            </div>
+            <Sky />
             <div className="hero-bottom">
               <dl className="stats">
                 <div><dt>Projects delivered</dt><dd>50+</dd></div>
@@ -110,10 +108,7 @@ export default function Home() {
 
         <section className="wrap section" id="services">
           <div className="heading">
-            <div>
-              <span className="eyebrow">Services</span>
-              <h2>What we build</h2>
-            </div>
+            <h2>What we build</h2>
             <a href="#contact" className="text-link">Discuss a project <Arrow /></a>
           </div>
           <div className="services">
@@ -134,10 +129,7 @@ export default function Home() {
         <section id="work" className="section">
           <div className="wrap">
             <div className="heading">
-              <div>
-                <span className="eyebrow">Portfolio</span>
-                <h2>Selected work</h2>
-              </div>
+              <h2>Selected work</h2>
               <a href="#contact" className="text-link">Discuss a similar project <Arrow /></a>
             </div>
             <div className="projects">
@@ -159,7 +151,6 @@ export default function Home() {
 
         <section className="wrap section split" id="about">
           <div>
-            <span className="eyebrow">About the studio</span>
             <h2>Our approach</h2>
             <p>
               Clarity One Studios is a software development studio based in Jamaica.
@@ -181,7 +172,6 @@ export default function Home() {
         <section id="contact" className="section">
           <div className="wrap split">
             <div>
-              <span className="eyebrow">Contact</span>
               <h2>Let’s talk.</h2>
               <p>Tell us about your project and what you’d like to achieve. We’ll reply within 48 hours.</p>
               <a className="text-link" href="mailto:contact@clarityone.dev">contact@clarityone.dev <Arrow /></a>

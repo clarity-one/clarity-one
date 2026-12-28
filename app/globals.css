@@ -18,7 +18,7 @@ h1, h2, h3 { font-weight: 500; line-height: 1.06; letter-spacing: -.065em; }
 h2 { font-size: clamp(2.7rem, 5vw, 4.8rem); }
 h3 { font-size: clamp(1.35rem, 1.8vw, 1.75rem); letter-spacing: -.045em; }
 
-.button, .text-link, .availability {
+.button, .text-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -33,7 +33,7 @@ h3 { font-size: clamp(1.35rem, 1.8vw, 1.75rem); letter-spacing: -.045em; }
 .dark:hover { background: #104371; }
 .light { background: #ffffff8c; border: 1px solid #fff; }
 .light .arrow { transform: rotate(135deg); }
-.light:hover, .availability:hover { background: white; }
+.light:hover { background: white; }
 .button:hover, .featured:hover { transform: translateY(-2px); }
 .text-link { gap: 10px; }
 .text-link:hover, footer a:not(.brand):hover { color: var(--blue); }
@@ -100,19 +100,47 @@ h3 { font-size: clamp(1.35rem, 1.8vw, 1.75rem); letter-spacing: -.045em; }
   padding-block: 104px clamp(28px, 4.5svh, 60px);
 }
 .sky {
+  --sky-position: .68;
   container-type: size;
+  overflow: hidden;
   position: absolute;
   z-index: -1;
   inset: 8% 0 6%;
   mask-image: linear-gradient(transparent, black 7%);
 }
-.sky img { width: 100%; height: 100%; object-fit: cover; object-position: 68% 51%; }
+.sky-scene {
+  position: relative;
+  width: 200cqh;
+  height: 100%;
+  left: calc((100% - 200cqh) * var(--sky-position));
+}
+.sky-scene img { width: 100%; height: 100%; }
 @container (aspect-ratio > 2/1) {
-  .sky img {
-    width: auto;
+  .sky-scene {
+    left: 0;
     margin-inline: auto;
     mask-image: linear-gradient(to right, transparent, black 10% 90%, transparent);
   }
+}
+.weather { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.wind { animation: drift 160s linear infinite; }
+.far { animation-duration: 290s; }
+.high { animation-duration: 169s; animation-delay: -42s; }
+@keyframes drift { to { transform: translateX(-2046px); } }
+.dispersion { filter: blur(6px); animation: refract 8s ease-in-out infinite alternate; }
+@keyframes refract {
+  from { transform: translate(-18px, 1px) scale(.65); opacity: .12; }
+  to { transform: translate(13px, 0) scale(1.18); opacity: .77; }
+}
+.spark { animation: glint 6s ease-in-out infinite; }
+.spark.secondary { animation-delay: -3.5s; animation-duration: 8s; }
+@keyframes glint {
+  0%, 80%, 100% { transform: scale(.32); opacity: .1; }
+  40% { transform: scale(1.12); opacity: .97; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .weather { display: none; }
+  .weather * { animation: none; }
 }
 .hero::after {
   content: "";
@@ -122,26 +150,11 @@ h3 { font-size: clamp(1.35rem, 1.8vw, 1.75rem); letter-spacing: -.045em; }
   background: linear-gradient(transparent, #fff 78%);
 }
 .hero-copy { margin-block: auto; padding-block: 30px 40px; }
-.availability {
-  gap: 10px;
-  padding: 8px 15px;
-  font-size: .82rem;
-  background: #ffffff6b;
-  border: 1px solid #fffc;
-}
-.availability::before, .eyebrow::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--blue);
-}
-.availability::before { background: #15a577; box-shadow: 0 0 0 4px #21bb831c; }
 h1 {
   font-size: clamp(4rem, 7.5vw, 7.35rem);
   letter-spacing: -.058em;
   line-height: 1.02;
-  margin: 24px 0;
+  margin-bottom: 24px;
 }
 h1 span { color: var(--blue); }
 .hero-copy p {
@@ -184,15 +197,6 @@ h1 span { color: var(--blue); }
 .heading, .project-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .heading { margin-bottom: clamp(32px, 4vw, 60px); align-items: end; }
 .heading .text-link { margin-bottom: 5px; }
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 18px;
-  font-size: .9rem;
-  color: #185da7;
-  font-weight: 500;
-}
 .services, .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .service {
   position: relative;
@@ -275,8 +279,7 @@ footer > div + div { padding-block: 24px; font-size: .82rem; color: var(--muted)
   .services { grid-template-columns: 1fr 1fr; }
   .split { gap: 6%; }
   .stats > div + div { margin-left: 24px; padding-left: 24px; }
-  .sky { inset-block: 12% 6%; }
-  .sky img { object-position: 62% center; }
+  .sky { inset-block: 12% 6%; --sky-position: .62; }
   .featured { gap: 12px; padding: 8px 14px 8px 8px; }
   .featured span { margin-left: 4px; }
   .featured-image { width: 85px; height: 65px; }
@@ -316,9 +319,8 @@ footer > div + div { padding-block: 24px; font-size: .82rem; color: var(--muted)
   .brand { font-size: 1.2rem; gap: 6px; }
   .brand-mark { zoom: .87; }
   .brand small { font-size: .49rem; }
-  .sky { inset-block: 16% 9%; }
+  .sky { inset-block: 16% 9%; --sky-position: .59; }
   .hero::after { background: linear-gradient(transparent, #fff 67%); }
-  .sky img { object-position: 59% center; }
   .hero-copy h1 { font-size: 7.5vw; }
   .actions .button { padding-inline: 15px; font-size: .86rem; }
   .split { grid-template-columns: 1fr; gap: 48px; }
@@ -331,20 +333,19 @@ footer > div + div { padding-block: 24px; font-size: .82rem; color: var(--muted)
   }
   .hero-inner { min-height: 0; padding-block: 112px 0; }
   .hero-copy { text-align: center; margin: 0; padding: 0; }
-  .hero-copy h1 { font-size: min(14.5vw, 5.1rem); margin: 20px 0 16px; }
+  .hero-copy h1 { font-size: min(14.5vw, 5.1rem); margin-bottom: 16px; }
   .hero-copy p { width: min(100%, 25em); margin-inline: auto; font-size: 1rem; text-wrap: balance; }
-  .availability { font-size: .76rem; padding-block: 6px; }
   .actions { justify-content: center; margin-top: 24px; gap: 8px; }
   .actions .button { padding-inline: clamp(12px, 4.2vw, 20px); font-size: clamp(.78rem, 3.5vw, .95rem); min-height: 49px; gap: 8px; }
   .actions .arrow { width: 16px; }
   .sky {
+    --sky-position: .98;
     position: relative;
     inset: auto;
     margin: 0 -5vw;
     height: clamp(70vw, 440px, 89vw);
     mask-image: linear-gradient(transparent, black 22%, black 82%, transparent);
   }
-  .sky img { object-position: 98% center; }
   .hero::after { inset: auto 0 0; height: 190px; background: linear-gradient(transparent, white 62%); }
   .hero-bottom { justify-content: center; padding-top: 10px; }
   .stats { width: min(100%, 450px); justify-content: space-around; text-align: center; }
