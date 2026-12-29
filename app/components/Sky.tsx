@@ -47,14 +47,6 @@ export default function Sky() {
             <clipPath id="outside-gem">
               <path clipRule="evenodd" d="M0 0H1774V887H0Z M1086 283 1397 70 1514 158 1478 489 1273 750 1046 639Z M919 638 971 596 979 619 963 650 922 682Z M1555 237 1564 206 1601 192 1586 220Z" />
             </clipPath>
-            <linearGradient id="spectrum" x1="0" y1="0" x2="0" y2="1">
-              <stop stopColor="#7869ff" stopOpacity="0" />
-              <stop offset=".25" stopColor="#6decff" />
-              <stop offset=".42" stopColor="#70ffbd" />
-              <stop offset=".56" stopColor="#fffbb2" />
-              <stop offset=".72" stopColor="#ff9e77" />
-              <stop offset="1" stopColor="#ff80a8" stopOpacity="0" />
-            </linearGradient>
             <radialGradient id="sunlight">
               <stop stopColor="white" />
               <stop offset="1" stopColor="white" stopOpacity="0" />
@@ -74,9 +66,6 @@ export default function Sky() {
               </g>
             </g>
           ))}
-          <g transform="translate(1308 367) rotate(-42)">
-            <ellipse className="dispersion" rx="57" ry="16" fill="url(#spectrum)" />
-          </g>
           <g transform="translate(1387 235) rotate(-29)">
             <use className="spark" href="#glint" />
           </g>
