@@ -1,21 +1,9 @@
 import type { Metadata } from "next";
-import { Ubuntu, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 
-const ubuntu = Ubuntu({
-  variable: "--font-syne",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "700"],
-  display: "swap",
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  display: "swap",
-});
+const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   title: "Clarity One Studios | Software Development Agency",
@@ -32,10 +20,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={`${ubuntu.variable} ${inter.variable} antialiased`}>
+    <html lang="en">
+      <body className={`${inter.className} antialiased`}>
         {children}
-        <Toaster position="bottom-center" theme="dark" richColors />
+        <Toaster position="bottom-center" theme="light" richColors />
       </body>
     </html>
   );
